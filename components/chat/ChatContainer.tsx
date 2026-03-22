@@ -22,7 +22,7 @@ export const ChatContainer = () => {
         {
           id: '1',
           role: 'assistant',
-          content: `Neural Link established. I have processed your current portfolio delta. Market volatility in the tech sector is presenting a high-probability entry point for the ET Prime Alpha cluster. Shall we initiate a deep-dive simulation?`,
+          content: `Connection established. I am Obsidian Flux, your dedicated financial intelligence terminal powered by the ET Ecosystem. I have processed your current portfolio delta and identified key opportunities. Shall we initiate a deep-dive analysis?`,
           timestamp: new Date(),
         }
       ];
@@ -62,82 +62,68 @@ export const ChatContainer = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-[#0b0e14] relative overflow-hidden">
-      {/* Session Header */}
-      <div className="h-16 border-b border-white/5 flex items-center justify-between px-8 bg-background/40 backdrop-blur-md z-10">
-        <div className="flex items-center gap-4">
-          <div className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#00C805]"></div>
-          <div>
-            <h3 className="text-sm font-bold font-headline tracking-tight">Neural Link Session</h3>
-            <p className="text-[10px] text-tertiary uppercase font-bold tracking-widest">Active • Encrypted</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex -space-x-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="w-6 h-6 rounded-full border-2 border-background bg-surface-container-high flex items-center justify-center overflow-hidden relative">
-                <Image 
-                  src={`https://picsum.photos/seed/${i}/50/50`} 
-                  alt="Avatar" 
-                  fill 
-                  className="object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-            ))}
-          </div>
-          <button className="text-[10px] font-bold text-tertiary hover:text-white uppercase tracking-widest border border-white/10 px-3 py-1 rounded-full transition-colors">
-            Share Session
-          </button>
-        </div>
-      </div>
+    <div className="flex-1 flex flex-col bg-transparent relative overflow-hidden">
+      {/* Decorative background gradients for the chat container */}
+      <div className="absolute top-0 left-0 w-full h-[300px] bg-gradient-to-b from-[#0b0e14] to-transparent z-0 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-full h-[400px] bg-gradient-to-t from-[#0b0e14]/90 via-[#0b0e14]/50 to-transparent z-0 pointer-events-none"></div>
 
       {/* Messages Area */}
       <div 
         ref={scrollRef}
-        className="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide"
+        className="flex-1 overflow-y-auto px-6 py-12 md:px-12 xl:px-24 space-y-10 scrollbar-hide z-10"
       >
-        {messages.map((msg) => (
-          <ChatMessage key={msg.id} message={msg} />
-        ))}
-        {isThinking && (
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 bg-secondary-container/10 border border-secondary-container/20 px-3 py-1.5 rounded-full">
-                <Loader2 className="w-3 h-3 text-secondary-container animate-spin" />
-                <span className="text-[10px] font-bold text-secondary-container uppercase tracking-widest">Analyzing Intent...</span>
-              </div>
-              <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full opacity-50">
-                <Globe className="w-3 h-3 text-primary" />
-                <span className="text-[10px] font-bold text-primary uppercase tracking-widest">Querying ET Ecosystem...</span>
-              </div>
-            </div>
+        {messages.length === 0 && (
+          <div className="h-full flex flex-col items-center justify-center opacity-30 text-center">
+            <Cpu className="w-16 h-16 text-primary mb-4" />
+            <h2 className="font-headline text-2xl text-white font-bold">Obsidian Terminal Ready</h2>
+            <p className="text-sm text-tertiary">Awaiting your tactical instructions.</p>
           </div>
         )}
+        
+        <div className="max-w-4xl mx-auto w-full space-y-10 pb-20">
+          {messages.map((msg) => (
+            <ChatMessage key={msg.id} message={msg} />
+          ))}
+          {isThinking && (
+            <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 bg-secondary-container/10 border border-secondary-container/30 px-4 py-2 rounded-full backdrop-blur-md">
+                  <Loader2 className="w-3.5 h-3.5 text-secondary-container animate-spin" />
+                  <span className="text-[10px] font-bold text-secondary-container uppercase tracking-widest">Synthesizing Alpha Data...</span>
+                </div>
+                <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-2 rounded-full opacity-50 backdrop-blur-md">
+                  <Globe className="w-3.5 h-3.5 text-primary" />
+                  <span className="text-[10px] font-bold text-primary uppercase tracking-widest">Querying ET Markets</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Floating Input Area */}
-      <div className="p-8 pt-0">
+      <div className="p-6 md:p-8 pt-0 z-20 pb-10">
         <div className="max-w-4xl mx-auto relative group">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary-container/20 to-primary/20 blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500"></div>
-          <div className="relative bg-surface-container-high border border-white/10 rounded-2xl p-2 flex items-center gap-2 shadow-2xl backdrop-blur-xl">
-            <button className="p-3 text-tertiary hover:text-white transition-colors">
+          <div className="absolute -inset-1 bg-gradient-to-r from-primary/10 via-secondary-container/10 to-primary/10 rounded-3xl blur-md opacity-0 group-focus-within:opacity-100 transition-opacity duration-700"></div>
+          
+          <div className="relative bg-[#0d1118]/80 hover:bg-[#12161f]/90 transition-colors border border-white/10 group-focus-within:border-primary/30 rounded-2xl p-2.5 flex items-center gap-3 shadow-2xl backdrop-blur-xl">
+            <div className="p-3 text-white/30 group-focus-within:text-primary transition-colors">
               <Cpu className="w-5 h-5" />
-            </button>
+            </div>
             <input 
               type="text" 
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder="Transmit instructions to Obsidian Flux..." 
-              className="flex-1 bg-transparent border-none focus:ring-0 text-white placeholder:text-tertiary font-medium text-sm py-4"
+              placeholder="Enter instructions or query Obsidian Flux..." 
+              className="flex-1 bg-transparent border-none focus:ring-0 text-white placeholder:text-white/30 font-medium text-[15px] py-3 outline-none"
             />
             <button 
               onClick={handleSend}
               disabled={!input.trim() || isThinking}
-              className="bg-primary hover:brightness-110 text-black px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2 disabled:opacity-50"
+              className="bg-white/5 hover:bg-primary hover:text-black group-focus-within:bg-primary group-focus-within:text-black text-white px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2.5 disabled:opacity-30 disabled:pointer-events-none"
             >
-              Transmit <Send className="w-3 h-3" />
+              Execute <Send className="w-4 h-4" />
             </button>
           </div>
         </div>
