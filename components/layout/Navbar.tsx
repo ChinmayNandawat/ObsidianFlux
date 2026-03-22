@@ -10,30 +10,28 @@ export const Navbar = () => {
 
   return (
     <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
-      <nav className="flex justify-between items-center px-6 h-16 w-full max-w-[1920px] mx-auto">
-        <div className="flex items-center gap-10">
+      <nav className="flex justify-between items-center px-6 h-16 w-full max-w-[1920px] mx-auto relative">
+        <div className="flex flex-1 items-center gap-10">
           <Link href="/" className="flex items-center gap-2 group">
             <span className="text-xl font-bold tracking-tighter text-white">Obsidian Flux</span>
-            <span className="text-[10px] bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded font-black uppercase tracking-widest">v4.0</span>
+            
           </Link>
+        </div>
           
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/chat" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/chat' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
-              <Terminal className="w-4 h-4" /> The Terminal
-            </Link>
-            <Link href="/simulation" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/simulation' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
-              <BarChart3 className="w-4 h-4" /> Future Simulation
-            </Link>
-            <Link href="/hub" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/hub' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
-              <Library className="w-4 h-4" /> Active Hub
-            </Link>
-          </div>
+        <div className="hidden md:flex items-center justify-center gap-8 absolute left-1/2 -translate-x-1/2 w-max">
+          <Link href="/chat" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/chat' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
+            <Terminal className="w-4 h-4" /> The Terminal
+          </Link>
+          <Link href="/simulation" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/simulation' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
+            <BarChart3 className="w-4 h-4" /> Future Simulation
+          </Link>
+          <Link href="/hub" className={`transition-colors flex items-center gap-2 text-sm ${pathname === '/hub' ? 'text-primary font-bold drop-shadow-[0_0_8px_rgba(var(--primary),0.8)]' : 'text-tertiary hover:text-white'}`}>
+            <Library className="w-4 h-4" /> Active Hub
+          </Link>
         </div>
         
-        <div className="flex items-center gap-4">
-          <button className="hidden sm:flex bg-primary/10 hover:bg-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-bold border border-primary/20 transition-all active:scale-95">
-            Generate Report
-          </button>
+        <div className="flex flex-1 justify-end items-center gap-4">
+          
           <div className="h-6 w-px bg-white/10 mx-2"></div>
           <button className="p-2 text-tertiary hover:text-white rounded-full transition-colors relative">
             <Bell className="w-5 h-5" />

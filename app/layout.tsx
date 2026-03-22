@@ -19,18 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable} dark`}>
       <body className="bg-background text-on-background font-body selection:bg-primary selection:text-black antialiased overflow-x-hidden">
-        <div id="cursor-glow"></div>
         {children}
-        <Script id="cursor-glow-script" strategy="afterInteractive">
-          {`
-            const glow = document.getElementById('cursor-glow');
-            document.addEventListener('mousemove', (e) => {
-              if (glow) {
-                glow.style.transform = \`translate(\${e.clientX}px, \${e.clientY}px) translate(-50%, -50%)\`;
-              }
-            });
-          `}
-        </Script>
       </body>
     </html>
   );

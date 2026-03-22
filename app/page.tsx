@@ -14,59 +14,66 @@ export default function LandingPage() {
       <main className="pt-16">
         {/* Hero Section */}
         <section className="relative pt-24 pb-12 px-6 overflow-hidden">
-          <div className="max-w-5xl mx-auto text-center space-y-8 z-10 relative">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              className="mb-8 flex justify-center"
-            >
-              <AIOrb />
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/40 border border-white/5 text-primary text-xs font-black tracking-widest uppercase"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
-              v4.0 Obsidian Protocol Active
-            </motion.div>
-            
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="font-headline text-5xl md:text-8xl font-extrabold tracking-tight text-white leading-[0.95]"
-            >
-              Precision Intelligence <br/><span className="text-primary">Without Compromise</span>
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="font-body text-xl text-tertiary max-w-2xl mx-auto leading-relaxed"
-            >
-              Harness the power of Obsidian Flux to synthesize complex market data from the <span className="text-white font-semibold">ET Ecosystem</span> into executable personal strategies.
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8"
-            >
-              <Link href="/chat">
-                <button className="px-10 py-5 bg-primary text-black font-headline font-black rounded-lg shadow-[0_0_40px_rgba(0,200,5,0.3)] btn-elastic text-xl tracking-tight group flex items-center gap-2">
-                  Start Your Journey 
-                  <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 z-10 relative">
+            <div className="flex-1 space-y-8 text-left">
+              {/* <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/40 border border-white/5 text-primary text-xs font-black tracking-widest uppercase"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                v4.0 Obsidian Protocol Active
+              </motion.div> */}
+              
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.05]"
+              >
+                Precision Intelligence <br/><span className="text-primary">Without Compromise</span>
+              </motion.h1>
+              
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="font-body text-xl text-tertiary max-w-2xl leading-relaxed"
+              >
+                Harness the power of Obsidian Flux to synthesize complex market data from the <span className="text-white font-semibold">Economic Times Ecosystem</span> into your personalized, executable strategy.
+              </motion.p>
+              
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="flex flex-col sm:flex-row gap-4 pt-4"
+              >
+                <Link href="/chat">
+                  <button className="px-8 py-4 bg-primary text-black font-headline font-black rounded-lg shadow-[0_0_40px_rgba(0,200,5,0.3)] btn-elastic text-lg tracking-tight group flex items-center justify-center gap-2 w-full sm:w-auto">
+                    Start Your Journey 
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </Link>
+                <button className="px-8 py-4 glass-card border border-white/10 text-white font-headline font-bold rounded-lg hover:bg-surface-container-high hover:border-white/20 transition-all btn-elastic text-lg flex items-center justify-center gap-2 w-full sm:w-auto">
+                  <span>Explore Features</span>
                 </button>
-              </Link>
-              <button className="px-10 py-5 glass-card text-white font-headline font-bold rounded-lg hover:bg-surface-container-high btn-elastic text-xl">
-                View Demo
-              </button>
+              </motion.div>
+            </div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8, x: 20 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="flex-1 flex justify-center lg:justify-end relative"
+            >
+              {/* Decorative background glow behind the orb */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/10 blur-[100px] rounded-full pointer-events-none -z-10"></div>
+              
+              <div className="scale-125 lg:scale-150 transform origin-center">
+                <AIOrb />
+              </div>
             </motion.div>
           </div>
 
@@ -75,77 +82,114 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-6xl mx-auto mt-20 relative px-4"
+            className="max-w-6xl mx-auto mt-32 relative px-4"
           >
-            <div className="relative rounded-2xl border border-white/10 bg-[#0b0e11] shadow-2xl shadow-black/50 overflow-hidden aspect-[16/9] md:aspect-[21/9] animate-float">
-              <div className="absolute inset-0 flex">
-                {/* Left Panel: Interactive Chat */}
-                <div className="w-1/3 border-r border-white/5 flex flex-col p-6 bg-surface/50">
+            <div className="text-center mb-10">
+              <h2 className="font-headline text-3xl font-extrabold text-white mb-3">Meet The Terminal</h2>
+              <p className="text-tertiary">Your central interface for ET Ecosystem intelligence</p>
+            </div>
+            
+            <div className="relative rounded-2xl border border-white/10 bg-[#05070a] shadow-[0_0_100px_rgba(0,200,5,0.05)] overflow-hidden aspect-[16/9] md:aspect-[21/9] animate-float flex flex-col">
+              
+              {/* Mockup Header Bar */}
+              <div className="h-12 border-b border-white/5 bg-surface-container-low/50 flex items-center px-4 justify-between">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-white/10"></div>
+                  <div className="w-3 h-3 rounded-full bg-white/10"></div>
+                  <div className="w-3 h-3 rounded-full bg-white/10"></div>
+                </div>
+                <div className="text-xs text-white/30 font-mono">obsidian-terminal-v4.exe</div>
+                <div className="w-12"></div> {/* Spacer for balance */}
+              </div>
+
+              <div className="flex flex-1 overflow-hidden">
+                {/* Left Panel: The Terminal Chat */}
+                <div className="w-full md:w-3/5 border-r border-white/5 flex flex-col p-6 bg-surface/30">
                   <div className="flex items-center gap-3 mb-8">
-                    <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                      <Sparkles className="w-5 h-5 text-primary" />
+                    <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-primary" />
                     </div>
-                    <span className="text-xs font-bold text-primary tracking-widest uppercase">Obsidian Concierge</span>
+                    <div>
+                      <h4 className="text-sm font-bold text-white leading-tight">Obsidian AI</h4>
+                      <p className="text-[10px] text-primary tracking-widest uppercase">System Online</p>
+                    </div>
                   </div>
-                  <div className="space-y-6">
-                    <div className="p-4 rounded-xl glass-card">
-                      <p className="text-[10px] text-primary mb-2 opacity-70 font-black">OBSIDIAN FLUX</p>
-                      <div className="text-sm text-white/80">
-                        Analyzing Q3 portfolio delta via ET Markets...
+                  
+                  <div className="space-y-6 flex-1">
+                    {/* User Message */}
+                    <div className="p-4 rounded-xl bg-surface-container-high/50 border border-white/5 w-4/5 ml-auto">
+                      <div className="text-sm text-white/90">
+                        I have 10 years of experience and a high risk tolerance. What does the ET data suggest for Q3?
                       </div>
                     </div>
-                    <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 w-3/4 ml-auto">
-                      <div className="h-2 w-full bg-primary/40 rounded"></div>
+
+                    {/* AI Thinking State */}
+                    <div className="p-4 rounded-xl glass-card relative overflow-hidden">
+                      <div className="absolute left-0 top-0 w-1 h-full bg-primary/50"></div>
+                      <p className="text-[10px] text-primary mb-3 opacity-70 font-black flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                        SYNTHESIZING DATA
+                      </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs text-white/50">
+                          <span>Scanning ET Markets...</span>
+                          <span className="text-primary text-[10px]">DONE</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-white/50">
+                          <span>Analyzing high-risk tech patterns...</span>
+                          <span className="text-primary text-[10px]">DONE</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-white/80 font-medium mt-2">
+                          <span>Compiling recommendation matrix</span>
+                          <div className="w-3 h-3 border-2 border-primary/40 border-t-primary rounded-full animate-spin"></div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div className="mt-auto p-3 rounded-lg border border-white/10 bg-surface-container/30 flex justify-between items-center">
-                    <span className="text-xs text-white/40">Analyzing ET Ecosystem data...</span>
-                    <div className="w-4 h-4 bg-primary/40 rounded-full animate-pulse" />
+
+                  {/* Input Mockup */}
+                  <div className="mt-6 p-4 rounded-xl border border-white/10 bg-surface-container-low flex justify-between items-center group cursor-pointer transition-colors hover:border-primary/30">
+                    <span className="text-sm text-white/30">Enter command...</span>
+                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <ArrowRight className="w-4 h-4 text-primary" />
+                    </div>
                   </div>
                 </div>
-                {/* Right Panel */}
-                <div className="flex-1 p-8">
-                  <div className="flex justify-between items-center mb-12">
-                    <div className="h-6 w-32 bg-white/5 rounded-full border border-white/5"></div>
-                    <div className="flex gap-4">
-                      <div className="h-2 w-12 bg-primary/20 rounded"></div>
-                      <div className="h-2 w-12 bg-white/5 rounded"></div>
+
+                {/* Right Panel: Live Profile / Active Hub Preview */}
+                <div className="hidden md:block flex-1 p-6 bg-[#030407] relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px]"></div>
+                  
+                  <div className="flex justify-between items-center mb-8 relative z-10">
+                    <h5 className="text-xs font-bold tracking-widest text-white/50 uppercase">Live Profile Feed</h5>
+                    <div className="flex gap-2">
+                      <span className="px-2 py-1 rounded bg-primary/10 text-primary text-[10px] font-bold">HIGH RISK</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-8 h-full">
-                    <div className="space-y-8">
-                      <div className="h-40 rounded-xl glass-card p-6 relative overflow-hidden group">
-                        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        <div className="flex justify-between mb-6">
-                          <div className="h-4 w-24 bg-primary/30 rounded"></div>
-                          <span className="text-primary text-xs font-bold">+12.4%</span>
-                        </div>
-                        <div className="flex items-end gap-1.5 h-20">
-                          <div className="flex-1 bg-primary/20 h-1/2 rounded-t-sm"></div>
-                          <div className="flex-1 bg-primary/20 h-3/4 rounded-t-sm"></div>
-                          <div className="flex-1 bg-primary/40 h-1/2 rounded-t-sm"></div>
-                          <div className="flex-1 bg-primary/60 h-5/6 rounded-t-sm"></div>
-                          <div className="flex-1 bg-primary h-full rounded-t-sm shadow-[0_0_15px_rgba(0,200,5,0.4)]"></div>
-                        </div>
+                  
+                  <div className="space-y-4 relative z-10">
+                    {/* Simulated Article Card */}
+                    <div className="p-4 rounded-xl border border-white/5 bg-surface/40 hover:border-primary/20 transition-colors">
+                      <div className="flex justify-between items-start mb-3">
+                        <span className="text-[10px] text-tertiary">From ET Tech</span>
+                        <span className="text-[10px] text-primary">98% Match</span>
+                      </div>
+                      <h6 className="text-sm text-white font-bold mb-2">Emerging AI Sectors See Massive Q3 Influx</h6>
+                      <div className="flex gap-2">
+                        <div className="h-6 px-3 rounded bg-white/5 flex items-center text-[10px] text-tertiary">Tech</div>
+                        <div className="h-6 px-3 rounded bg-white/5 flex items-center text-[10px] text-tertiary">Growth</div>
                       </div>
                     </div>
-                    <div className="rounded-xl glass-card p-6">
-                      <div className="h-4 w-40 bg-white/5 rounded mb-8"></div>
-                      <div className="space-y-6">
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20"></div>
-                          <div className="flex-1 space-y-2">
-                            <div className="h-2 w-2/3 bg-white/10 rounded"></div>
-                            <div className="h-2 w-1/3 bg-white/5 rounded"></div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-lg bg-surface-container border border-white/5"></div>
-                          <div className="flex-1 space-y-2">
-                            <div className="h-2 w-1/2 bg-white/10 rounded"></div>
-                            <div className="h-2 w-1/4 bg-white/5 rounded"></div>
-                          </div>
-                        </div>
+
+                    {/* Simulated Market Card */}
+                    <div className="p-4 rounded-xl border border-white/5 bg-surface/40">
+                      <h6 className="text-xs text-white/50 mb-4">Portfolio Strategy Impact</h6>
+                      <div className="flex items-end gap-2 h-16 w-full">
+                        <div className="w-1/5 bg-primary/20 h-[40%] rounded-t"></div>
+                        <div className="w-1/5 bg-primary/30 h-[60%] rounded-t"></div>
+                        <div className="w-1/5 bg-primary/40 h-[50%] rounded-t"></div>
+                        <div className="w-1/5 bg-primary/60 h-[80%] rounded-t"></div>
+                        <div className="w-1/5 bg-primary h-[100%] rounded-t shadow-[0_0_10px_rgba(0,200,5,0.3)]"></div>
                       </div>
                     </div>
                   </div>
@@ -157,32 +201,59 @@ export default function LandingPage() {
 
         {/* Value Proposition */}
         <section className="py-32 px-8 max-w-7xl mx-auto">
-          <div className="text-center mb-24">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-24"
+          >
             <h2 className="font-headline text-4xl md:text-5xl font-extrabold text-white mb-6">How Obsidian Flux Works</h2>
             <p className="text-tertiary text-lg max-w-2xl mx-auto">Our intelligence layer integrates seamlessly with the <span className="text-primary">ET Ecosystem</span> to provide unmatched clarity.</p>
-          </div>
+          </motion.div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-            <div className="space-y-6 group">
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="space-y-6 group"
+            >
               <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all duration-500">
                 <MessageSquare className="w-8 h-8" />
               </div>
                 <h3 className="text-2xl font-headline font-extrabold text-white">Conversational Data</h3>
                 <p className="text-tertiary leading-relaxed">Ask complex market questions in plain language. Receive institutional-grade synthesis powered by ET&apos;s proprietary databases.</p>
-              </div>
-            <div className="space-y-6 group">
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="space-y-6 group"
+            >
               <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all duration-500">
                 <LayoutGrid className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-headline font-extrabold text-white">Bespoke Strategies</h3>
               <p className="text-tertiary leading-relaxed">Our neural engine learns your risk DNA to curate a portfolio path that evolves with global shifts in the ET global feed.</p>
-            </div>
-            <div className="space-y-6 group">
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="space-y-6 group"
+            >
               <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-all duration-500">
                 <Lock className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-headline font-extrabold text-white">Obsidian Privacy</h3>
               <p className="text-tertiary leading-relaxed">Your financial intent is your own. We use zero-knowledge architecture to keep your data invisible to us and third parties.</p>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -192,14 +263,27 @@ export default function LandingPage() {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px]"></div>
           </div>
           <div className="max-w-7xl mx-auto relative z-10">
-            <div className="flex flex-col items-center text-center mb-24">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="flex flex-col items-center text-center mb-24"
+            >
               <span className="text-primary text-xs font-black tracking-[0.4em] uppercase mb-4">Foundation</span>
               <h2 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-8">The ET Ecosystem</h2>
               <p className="text-tertiary max-w-2xl text-xl leading-relaxed">Obsidian Flux is the master intelligence layer that unifies the world-class financial instrumentation of The Economic Times into a single, cohesive experience.</p>
-            </div>
+            </motion.div>
+            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {/* Card 1 */}
-              <div className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500">
+              <motion.div 
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500"
+              >
                 <div className="flex flex-col h-full space-y-8 relative z-10">
                   <div className="flex justify-between items-start">
                     <div className="space-y-2">
@@ -217,9 +301,16 @@ export default function LandingPage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
+              
               {/* Card 2 */}
-              <div className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500">
+              <motion.div 
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500"
+              >
                 <div className="flex flex-col h-full space-y-8 relative z-10">
                   <div className="flex justify-between items-start">
                     <div className="space-y-2">
@@ -237,9 +328,16 @@ export default function LandingPage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
+              
               {/* Card 3 */}
-              <div className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500">
+              <motion.div 
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="group relative rounded-3xl overflow-hidden glass-card p-12 border-white/10 hover:border-primary/50 transition-all duration-500"
+              >
                 <div className="flex flex-col h-full space-y-8 relative z-10">
                   <div className="flex justify-between items-start">
                     <div className="space-y-2">
@@ -257,13 +355,20 @@ export default function LandingPage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
-            <div className="mt-20 text-center">
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="mt-20 text-center"
+            >
               <button className="px-12 py-6 bg-primary text-black font-headline font-black rounded-xl shadow-[0_0_50px_rgba(0,200,5,0.4)] btn-elastic text-xl">
                 Experience the Full Ecosystem
               </button>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
