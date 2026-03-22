@@ -7,7 +7,7 @@ interface ProfilePanelProps {
 
 export const ProfilePanel = ({ profile }: ProfilePanelProps) => {
   return (
-    <section className="hidden lg:flex w-80 xl:w-96 flex-col border-r border-white/5 bg-[#0b0e14] overflow-y-auto p-6 space-y-8">
+    <section className="flex flex-col space-y-8 pt-4 border-t border-white/5 mt-6">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>

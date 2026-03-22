@@ -26,14 +26,11 @@ export default function ChatPage() {
       <Navbar />
       
       <div className="flex-1 flex overflow-hidden">
-        {/* Left Sidebar - Intelligence */}
-        {profile && <ProfilePanel profile={profile} />}
-        
-        {/* Main Chat Area */}
+        {/* Main Chat Area (Left) */}
         <ChatContainer />
         
-        {/* Right Sidebar - Recommendations */}
-        <div className="w-80 xl:w-96 border-l border-white/5 bg-[#0b0e14] p-6 hidden lg:flex flex-col overflow-y-auto space-y-6">
+        {/* Right Sidebar - ET Ecosystem & Intelligence */}
+        <div className="w-80 xl:w-[26rem] flex-shrink-0 border-l border-white/5 bg-[#0b0e14] p-6 hidden lg:flex flex-col overflow-y-auto space-y-6">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-headline text-xl font-extrabold tracking-tight">ET Recommendations</h2>
@@ -46,6 +43,9 @@ export default function ChatPage() {
               <RecommendationCard key={rec.id} recommendation={rec} />
             ))}
           </div>
+
+          {/* Intelligence Profile Component */}
+          {profile && <ProfilePanel profile={profile} />}
         </div>
       </div>
     </div>
